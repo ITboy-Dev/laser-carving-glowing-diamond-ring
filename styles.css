@@ -1030,13 +1030,23 @@ html.lenis, html.lenis body {
   justify-content: center;
   gap: 1.2rem;
 }
-.footer-email {
+.footer-contacts {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+.footer-contact-link {
   color: var(--text);
   text-decoration: none;
   transition: color 0.3s ease;
 }
-.footer-email:hover {
+.footer-contact-link:hover {
   color: var(--platinum);
+}
+.footer-divider {
+  color: rgba(255, 255, 255, 0.3);
 }
 .footer-copy {
   color: rgba(255, 255, 255, 0.4);
