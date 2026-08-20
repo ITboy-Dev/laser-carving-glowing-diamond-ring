@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AETERNA | Haute Joaillerie & Kinetic Craft</title>
+  <meta name="description" content="AETERNA — The apex of haute joaillerie. A 10-second cinematic story of raw brilliance, laser precision, and platinum perfection rendered in scroll-driven 3D animation.">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Inter:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Global Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- External Libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+</head>
+<body>
+
+  <!-- Scroll Progress Bar -->
+  <div id="scroll-progress"></div>
+
+  <!-- Preloader -->
+  <div id="preloader">
+    <div class="loader-title">AETERNA</div>
+    <div class="loader-bar-bg">
+      <div class="loader-bar-fill" id="loader-fill"></div>
+    </div>
+    <div class="loader-text" id="loader-status">Preloading 200 Ultra-HD Frames (0%)</div>
+  </div>
+
+  <!-- Global Navigation Header -->
+  <nav class="nav-header">
+    <a href="index.html" class="nav-brand">AETERNA</a>
+    <ul class="nav-links" id="nav-menu">
+      <li><a href="index.html" class="nav-link active">HOME</a></li>
+      <li><a href="collections.html" class="nav-link">HIGH JEWELRY</a></li>
+      <li><a href="heritage.html" class="nav-link">HERITAGE</a></li>
+      <li><a href="contact.html" class="nav-link">CONCIERGE</a></li>
+    </ul>
+    <div class="nav-right-group">
+      <button class="nav-cart-btn" id="nav-cart">CART (0)</button>
+      <button class="mobile-toggle-btn" id="mobile-toggle" aria-label="Toggle Navigation">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- SECTION 1: Hero Scroll Sequence Canvas -->
+  <section id="hero">
+    <canvas id="hero-canvas"></canvas>
+
+    <div class="hero-text-overlay">
+      <div class="hero-text" id="text-1">AETERNA</div>
+      <div class="hero-text" id="text-2">The Raw Brilliance.</div>
+      <div class="hero-text" id="text-3">Sculpted by Light.</div>
+      <div class="hero-text" id="text-4">Bound in Platinum.</div>
+      <div class="hero-text" id="text-5">Forever, Perfected.</div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: Sticky Anatomy Explainer -->
+  <section id="anatomy">
+    <!-- Left 50%: Sticky Product Image -->
+    <div class="anatomy-sticky-media">
+      <div class="sticky-img-wrapper">
+        <img src="frames/frame_0001.jpg" alt="The Origin" class="anatomy-img active" id="img-panel-1">
+        <img src="frames/frame_0100.jpg" alt="The Cut" class="anatomy-img" id="img-panel-2">
+        <img src="frames/frame_0200.jpg" alt="The Setting" class="anatomy-img" id="img-panel-3">
+      </div>
+    </div>
+
+    <!-- Right 50%: 3 Scrolling Panels -->
+    <div class="anatomy-content">
+      <div class="anatomy-panel" id="panel-1" data-image="img-panel-1">
+        <span class="panel-num">Phase I — Genesis</span>
+        <h2 class="panel-title">THE ORIGIN</h2>
+        <p class="panel-desc">A rare, uncut masterpiece forged in extreme mantle depths over billions of years. Selected exclusively for unmatched atomic purity and crystal symmetry.</p>
+        <span class="panel-tag">Type IIa Diamond</span>
+      </div>
+
+      <div class="anatomy-panel" id="panel-2" data-image="img-panel-2">
+        <span class="panel-num">Phase II — Metamorphosis</span>
+        <h2 class="panel-title">THE CUT</h2>
+        <p class="panel-desc">Precision lasers and master artisan hands reveal flawless clarity and fire. 108 micro-facets engineered to refract ambient light with internal luminescence.</p>
+        <span class="panel-tag">Sub-Micron Precision</span>
+      </div>
+
+      <div class="anatomy-panel" id="panel-3" data-image="img-panel-3">
+        <span class="panel-num">Phase III — Synthesis</span>
+        <h2 class="panel-title">THE SETTING</h2>
+        <p class="panel-desc">Liquid Pt950 platinum elegantly embracing the stone in a seamless kinetic crown. Designed to elevate the solitaire diamond in an eternal embrace.</p>
+        <span class="panel-tag">Hand-Poured Platinum</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: Parallax Statement -->
+  <section id="statement">
+    <img src="frames/frame_0200.jpg" alt="Aeterna Ring Parallax" class="statement-bg" id="parallax-bg">
+    <div class="statement-overlay"></div>
+    <div class="statement-card">
+      <span class="statement-subtitle">High Fine Jewelry</span>
+      <blockquote class="statement-quote">
+        "True luxury is not merely crafted. It is <span>sculpted from light</span>, captured in eternal metal, and preserved for generations."
+      </blockquote>
+      <span class="statement-author">AETERNA Atelier Geneva</span>
+    </div>
+  </section>
+
+  <!-- SECTION 4: Final Spec Grid -->
+  <section id="specs">
+    <div class="specs-header">
+      <span class="specs-label">Architectural Specifications</span>
+      <h2 class="specs-title">Couture Elements</h2>
+    </div>
+
+    <div class="specs-grid">
+      <!-- Card 1: THE STONE -->
+      <div class="spec-card">
+        <div class="spec-img-box">
+          <img src="frames/frame_0001.jpg" alt="The Stone" class="spec-img">
+        </div>
+        <div class="spec-body">
+          <span class="spec-category">Solitaire Masterpiece</span>
+          <h3 class="spec-name">THE STONE</h3>
+          <ul class="spec-list">
+            <li class="spec-item">
+              <span class="spec-item-key">Color Grade</span>
+              <span class="spec-item-val">D (Colorless)</span>
+            </li>
+            <li class="spec-item">
+              <span class="spec-item-key">Clarity Rating</span>
+              <span class="spec-item-val">FL (Flawless)</span>
+            </li>
+            <li class="spec-item">
+              <span class="spec-item-key">Carat Weight</span>
+              <span class="spec-item-val">5.04 Carat</span>
+            </li>
+            <li class="spec-item">
+              <span class="spec-item-key">Fluorescence</span>
+              <span class="spec-item-val">None (Pure Fire)</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Card 2: THE CRAFT -->
+      <div class="spec-card">
+        <div class="spec-img-box">
+          <img src="frames/frame_0100.jpg" alt="The Craft" class="spec-img">
+        </div>
+        <div class="spec-body">
+          <span class="spec-category">Laser Geometry</span>
+          <h3 class="spec-name">THE CRAFT</h3>
+          <ul class="spec-list">
+            <li class="spec-item">
+              <span class="spec-item-key">Faceting Method</span>
+              <span class="spec-item-val">Laser Sculpted</span>
+            </li>
+            <li class="spec-item">
+              <span class="spec-item-key">Facet Count</span>
+              <span class="spec-item-val">108 Micro-Facets</span>
+            </li>
+            <li class="spec-item">
+              <span class="spec-item-key">Symmetry</span>
+              <span class="spec-item-val">Super-Ideal</span>
+            </li>
+            <li class="spec-item">
+              <span class="spec-item-key">Artisan Calibration</span>
+              <span class="spec-item-val">450 Hours</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Card 3: THE ETERNITY -->
+      <div class="spec-card">
+        <div class="spec-img-box">
+          <img src="frames/frame_0200.jpg" alt="The Eternity" class="spec-img">
+        </div>
+        <div class="spec-body">
+          <span class="spec-category">Metal Alloy</span>
+          <h3 class="spec-name">THE ETERNITY</h3>
+          <ul class="spec-list">
+            <li class="spec-item">
+              <span class="spec-item-key">Platinum Purity</span>
+              <span class="spec-item-val">95% Pure (Pt950)</span>
+            </li>
+            <li class="spec-item">
+              <span class="spec-item-key">Crown Setting</span>
+              <span class="spec-item-val">Seamless Fluid</span>
+            </li>
+            <li class="spec-item">
+              <span class="spec-item-key">Certification</span>
+              <span class="spec-item-val">GIA & Atelier ID</span>
+            </li>
+            <li class="spec-item">
+              <span class="spec-item-key">Warranty</span>
+              <span class="spec-item-val">Eternal Heritage</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: Newsletter Section -->
+  <section id="newsletter">
+    <img src="frames/frame_0200.jpg" alt="Aeterna Newsletter" class="newsletter-bg">
+    <div class="newsletter-container">
+      <span class="newsletter-tag">Private Registry</span>
+      <h2 class="newsletter-title">BECOME A PATRON</h2>
+      <p class="newsletter-subtitle">Receive bespoke invitations to private viewings, secret vault drops, and kinetic jewelry debuts.</p>
+      
+      <form class="newsletter-form" id="newsletter-form">
+        <input type="email" class="newsletter-input" placeholder="ENTER YOUR EMAIL ADDRESS" required>
+        <button type="submit" class="newsletter-btn">SUBSCRIBE</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- SECTION 6: Minimal Footer -->
+  <footer id="footer">
+    <a href="mailto:contact@sofintsolutions.tech" class="footer-email">contact@sofintsolutions.tech</a>
+    <div class="footer-copy">&copy; Sofint Solutions</div>
+  </footer>
+
+  <!-- Slide-out Cart Drawer -->
+  <div id="cart-drawer">
+    <div class="cart-header">
+      <h3 class="cart-title">YOUR BAG</h3>
+      <button class="cart-close-btn" id="cart-close">&times;</button>
+    </div>
+    <div class="cart-items-list" id="cart-items-list">
+      <!-- Dynamic cart items rendered here -->
+    </div>
+    <div class="cart-footer">
+      <div class="cart-total-row">
+        <span>ESTIMATED TOTAL</span>
+        <span id="cart-total-price">$0</span>
+      </div>
+      <button class="checkout-btn" onclick="showToast('Proceeding to VIP Concierge Checkout...')">PROCEED TO CHECKOUT</button>
+    </div>
+  </div>
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+
+  <!-- Toast Feedback -->
+  <div id="toast">Your request has been received. Our concierge will contact you.</div>
+
+  <!-- Global Application Logic -->
+  <script src="main.js"></script>
+
+  <!-- Hero GSAP Canvas Logic -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const canvas = document.getElementById("hero-canvas");
+      const ctx = canvas.getContext("2d", { alpha: false });
+
+      const frameCount = 200;
+      const currentFrame = (index) => `frames/frame_${(index + 1).toString().padStart(4, '0')}.jpg`;
+      const images = [];
+      const airpods = { frame: 0 };
+
+      let loadedImagesCount = 0;
+      const loaderFill = document.getElementById("loader-fill");
+      const loaderStatus = document.getElementById("loader-status");
+      const preloader = document.getElementById("preloader");
+
+      // Configure ScrollTrigger for mobile resize stability
+      if (typeof ScrollTrigger !== "undefined") {
+        ScrollTrigger.config({ ignoreMobileResize: true });
+      }
+
+      function getDpr() {
+        const isMobile = window.innerWidth <= 768;
+        return isMobile ? Math.min(window.devicePixelRatio || 1, 2) : Math.max(window.devicePixelRatio || 1, 1.5);
+      }
+
+      function setCanvasSize() {
+        const dpr = getDpr();
+        canvas.width = Math.floor(window.innerWidth * dpr);
+        canvas.height = Math.floor(window.innerHeight * dpr);
+        canvas.style.width = window.innerWidth + "px";
+        canvas.style.height = window.innerHeight + "px";
+        render();
+      }
+
+      // Robust frame fallback: returns exact frame or nearest loaded frame
+      function getBestFrame(targetFrame) {
+        if (images[targetFrame] && images[targetFrame].complete && images[targetFrame].naturalWidth > 0) {
+          return images[targetFrame];
+        }
+        // Search backwards
+        for (let i = targetFrame - 1; i >= 0; i--) {
+          if (images[i] && images[i].complete && images[i].naturalWidth > 0) {
+            return images[i];
+          }
+        }
+        // Search forwards
+        for (let i = targetFrame + 1; i < frameCount; i++) {
+          if (images[i] && images[i].complete && images[i].naturalWidth > 0) {
+            return images[i];
+          }
+        }
+        return null;
+      }
+
+      function render() {
+        const img = getBestFrame(airpods.frame);
+        if (!img) return;
+
+        const dpr = getDpr();
+        const canvasWidth = canvas.width / dpr;
+        const canvasHeight = canvas.height / dpr;
+
+        const imgAspect = img.naturalWidth / img.naturalHeight;
+        const canvasAspect = canvasWidth / canvasHeight;
+
+        let drawW, drawH, drawX, drawY;
+        if (canvasAspect > imgAspect) {
+          drawW = canvasWidth;
+          drawH = canvasWidth / imgAspect;
+          drawX = 0;
+          drawY = (canvasHeight - drawH) / 2;
+        } else {
+          drawH = canvasHeight;
+          drawW = canvasHeight * imgAspect;
+          drawX = (canvasWidth - drawW) / 2;
+          drawY = 0;
+        }
+
+        ctx.save();
+        ctx.scale(dpr, dpr);
+        ctx.clearRect(0, 0, canvasWidth, canvasHeight);
+        ctx.drawImage(img, drawX, drawY, drawW, drawH);
+        ctx.restore();
+      }
+
+      // Memory-safe, reliable image loading for mobile & desktop
+      for (let i = 0; i < frameCount; i++) {
+        const img = new Image();
+        
+        img.onload = () => {
+          onFrameLoad();
+        };
+        img.onerror = () => {
+          // Retry image load once on error
+          setTimeout(() => {
+            img.src = currentFrame(i) + '?retry=1';
+          }, 300);
+          onFrameLoad();
+        };
+
+        img.src = currentFrame(i);
+        images.push(img);
+      }
+
+      let isPreloaderHidden = false;
+      function onFrameLoad() {
+        loadedImagesCount++;
+        const percent = Math.round((loadedImagesCount / frameCount) * 100);
+        if (loaderFill) loaderFill.style.width = percent + "%";
+        if (loaderStatus) loaderStatus.textContent = `Preloading 200 Ultra-HD Frames (${percent}%)`;
+
+        // Hide preloader when enough initial frames are loaded or all finished
+        if (!isPreloaderHidden && (loadedImagesCount >= 30 || loadedImagesCount === frameCount)) {
+          isPreloaderHidden = true;
+          setTimeout(() => {
+            if (preloader) preloader.classList.add("loaded");
+            setCanvasSize();
+            initAnimations();
+          }, 200);
+        }
+      }
+
+      window.addEventListener("resize", () => {
+        setCanvasSize();
+        if (typeof ScrollTrigger !== "undefined") ScrollTrigger.refresh();
+      });
+
+      function initAnimations() {
+        const isMobile = window.innerWidth <= 768;
+        const scrollDistance = isMobile ? 2500 : 4000;
+
+        const heroTl = gsap.timeline({
+          scrollTrigger: {
+            trigger: "#hero",
+            start: "top top",
+            end: `+=${scrollDistance}px`,
+            pin: true,
+            scrub: isMobile ? 0.1 : 0.5,
+            onUpdate: () => {
+              render();
+            }
+          }
+        });
+
+        heroTl.to(airpods, {
+          frame: frameCount - 1,
+          snap: "frame",
+          ease: "none",
+          onUpdate: render
+        }, 0);
+
+        heroTl.fromTo("#text-1", { opacity: 0, scale: 0.95 }, { opacity: 1, scale: 1, duration: 0.04 }, 0.05);
+        heroTl.to("#text-1", { opacity: 0, scale: 1.05, duration: 0.04 }, 0.14);
+
+        heroTl.fromTo("#text-2", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.04 }, 0.20);
+        heroTl.to("#text-2", { opacity: 0, y: -30, duration: 0.04 }, 0.29);
+
+        heroTl.fromTo("#text-3", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.04 }, 0.40);
+        heroTl.to("#text-3", { opacity: 0, y: -30, duration: 0.04 }, 0.49);
+
+        heroTl.fromTo("#text-4", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.04 }, 0.60);
+        heroTl.to("#text-4", { opacity: 0, y: -30, duration: 0.04 }, 0.69);
+
+        heroTl.fromTo("#text-5", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.04 }, 0.80);
+        heroTl.to("#text-5", { opacity: 0, duration: 0.04 }, 0.89);
+
+        const anatomyPanels = document.querySelectorAll(".anatomy-panel");
+        const anatomyImgs = document.querySelectorAll(".anatomy-img");
+
+        anatomyPanels.forEach((panel) => {
+          ScrollTrigger.create({
+            trigger: panel,
+            start: "top 60%",
+            end: "bottom 60%",
+            onEnter: () => activateImage(panel.getAttribute("data-image")),
+            onEnterBack: () => activateImage(panel.getAttribute("data-image"))
+          });
+        });
+
+        function activateImage(targetImgId) {
+          anatomyImgs.forEach((img) => {
+            if (img.id === targetImgId) {
+              img.classList.add("active");
+            } else {
+              img.classList.remove("active");
+            }
+          });
+        }
+
+        gsap.to("#parallax-bg", {
+          yPercent: 20,
+          ease: "none",
+          scrollTrigger: {
+            trigger: "#statement",
+            start: "top bottom",
+            end: "bottom top",
+            scrub: true
+          }
+        });
+
+        ScrollTrigger.refresh();
+      }
+    });
+  </script>
+</body>
+</html>

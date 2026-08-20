@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Aeterna Masterpiece Ring | AETERNA Haute Joaillerie</title>
+  <meta name="description" content="Configure and acquire The Aeterna Masterpiece Ring. 5.04 Carats of D-Flawless brilliance in a hand-poured Pt950 platinum fluid crown setting.">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Inter:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Global Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- External Libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+</head>
+<body>
+
+  <!-- Background Ambient Frame Canvas -->
+  <canvas id="bg-ambient-canvas"></canvas>
+
+  <!-- Scroll Progress Bar -->
+  <div id="scroll-progress"></div>
+
+  <!-- Global Navigation Header -->
+  <nav class="nav-header">
+    <a href="index.html" class="nav-brand">AETERNA</a>
+    <ul class="nav-links" id="nav-menu">
+      <li><a href="index.html" class="nav-link">HOME</a></li>
+      <li><a href="collections.html" class="nav-link active">HIGH JEWELRY</a></li>
+      <li><a href="heritage.html" class="nav-link">HERITAGE</a></li>
+      <li><a href="contact.html" class="nav-link">CONCIERGE</a></li>
+    </ul>
+    <div class="nav-right-group">
+      <button class="nav-cart-btn" id="nav-cart">CART (0)</button>
+      <button class="mobile-toggle-btn" id="mobile-toggle" aria-label="Toggle Navigation">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Main Product Detail Container -->
+  <main class="pdp-container">
+    <!-- Left Column: Sticky Gallery -->
+    <div class="pdp-gallery-sticky">
+      <div class="pdp-main-img-box">
+        <img src="frames/frame_0200.jpg" alt="Aeterna Masterpiece Ring View 1" class="pdp-main-img" id="pdp-main-image">
+      </div>
+      <div class="pdp-thumbnails">
+        <div class="pdp-thumb active" data-img="frames/frame_0200.jpg">
+          <img src="frames/frame_0200.jpg" alt="Finished Ring">
+        </div>
+        <div class="pdp-thumb" data-img="frames/frame_0100.jpg">
+          <img src="frames/frame_0100.jpg" alt="Laser Carving Facets">
+        </div>
+        <div class="pdp-thumb" data-img="frames/frame_0001.jpg">
+          <img src="frames/frame_0001.jpg" alt="Raw Uncut Diamond">
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Column: Product Configurator & Specs -->
+    <div class="pdp-details">
+      <span class="pdp-tag">Couture Solitaire • One of One</span>
+      <h1 class="pdp-title">THE AETERNA MASTERPIECE RING</h1>
+      
+      <div class="pdp-price-row">
+        <span class="pdp-price">$125,000</span>
+        <span class="pdp-rating">★★★★★ (5.0 / 5.0 GIA Certified)</span>
+      </div>
+
+      <p class="pdp-desc">
+        A pinnacle of haute joaillerie engineering. Featuring a rare 5.04 Carat D-Color Flawless solitaire diamond sculptured with 108 laser-engraved micro-facets, floating within a hand-poured liquid Pt950 platinum crown setting.
+      </p>
+
+      <!-- Material Selection -->
+      <div class="config-group">
+        <span class="config-label">PRESERVED METAL ALLOY: <strong id="selected-material-text" style="color:var(--platinum);">Pt950 PLATINUM</strong></span>
+        <div class="material-options">
+          <button class="material-btn active" data-material="Pt950 PLATINUM">Pt950 Platinum</button>
+          <button class="material-btn" data-material="18K WHITE GOLD">18k White Gold</button>
+          <button class="material-btn" data-material="18K ROSE GOLD">18k Rose Gold</button>
+        </div>
+      </div>
+
+      <!-- Ring Size Selection -->
+      <div class="config-group">
+        <span class="config-label">SELECT RING SIZE (US): <strong id="selected-size-text" style="color:var(--platinum);">US 6</strong></span>
+        <div class="size-options">
+          <button class="size-btn" data-size="US 5">5</button>
+          <button class="size-btn active" data-size="US 6">6</button>
+          <button class="size-btn" data-size="US 7">7</button>
+          <button class="size-btn" data-size="US 8">8</button>
+          <button class="size-btn" data-size="US 9">9</button>
+        </div>
+      </div>
+
+      <!-- Add to Bag CTA -->
+      <button class="pdp-add-btn" id="add-to-bag-btn">ADD TO BAG — $125,000</button>
+
+      <!-- Accordion Sections -->
+      <div class="accordion">
+        <div class="accordion-item active">
+          <button class="accordion-header">
+            <span>DIAMOND CHARACTERISTICS</span>
+            <span class="accordion-icon">+</span>
+          </button>
+          <div class="accordion-content">
+            <ul>
+              <li><strong>Carat Weight:</strong> 5.04 Carats</li>
+              <li><strong>Color Grade:</strong> D (Highest Grade Colorless)</li>
+              <li><strong>Clarity:</strong> FL (Flawless Internal & External)</li>
+              <li><strong>Cut & Polish:</strong> Super-Ideal Laser Faceted</li>
+              <li><strong>Certification:</strong> Dual GIA & AETERNA Atelier Micro-Inscription</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button class="accordion-header">
+            <span>SHIPPING & WHITE-GLOVE DELIVERY</span>
+            <span class="accordion-icon">+</span>
+          </button>
+          <div class="accordion-content">
+            <p>Every piece is delivered via private armed courier in a temperature-controlled mahogany display box with integrated LED vault lighting. Fully insured door-to-door transit globally within 48 hours.</p>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button class="accordion-header">
+            <span>ETHICAL SOURCING & HERITAGE</span>
+            <span class="accordion-icon">+</span>
+          </button>
+          <div class="accordion-content">
+            <p>100% Kimberely Process compliant, ethically mined in Botswana and crafted in Geneva. Complete blockchain lineage verification included with your physical ownership certificate.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer Standard -->
+  <footer id="footer">
+    <a href="mailto:contact@sofintsolutions.tech" class="footer-email">contact@sofintsolutions.tech</a>
+    <div class="footer-copy">&copy; Sofint Solutions</div>
+  </footer>
+
+  <!-- Slide-out Cart Drawer -->
+  <div id="cart-drawer">
+    <div class="cart-header">
+      <h3 class="cart-title">YOUR BAG</h3>
+      <button class="cart-close-btn" id="cart-close">&times;</button>
+    </div>
+    <div class="cart-items-list" id="cart-items-list">
+      <!-- Dynamic cart items rendered here -->
+    </div>
+    <div class="cart-footer">
+      <div class="cart-total-row">
+        <span>ESTIMATED TOTAL</span>
+        <span id="cart-total-price">$0</span>
+      </div>
+      <button class="checkout-btn" onclick="showToast('Proceeding to VIP Concierge Checkout...')">PROCEED TO CHECKOUT</button>
+    </div>
+  </div>
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+
+  <!-- Toast Feedback -->
+  <div id="toast">Your request has been received. Our concierge will contact you.</div>
+
+  <!-- Main JavaScript Application -->
+  <script src="main.js"></script>
+
+  <!-- PDP Interactive Logic -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      // Gallery Thumbnail Switcher
+      const thumbs = document.querySelectorAll(".pdp-thumb");
+      const mainImg = document.getElementById("pdp-main-image");
+
+      thumbs.forEach(thumb => {
+        thumb.addEventListener("click", () => {
+          thumbs.forEach(t => t.classList.remove("active"));
+          thumb.classList.add("active");
+          const newSrc = thumb.getAttribute("data-img");
+          mainImg.style.opacity = "0.3";
+          setTimeout(() => {
+            mainImg.src = newSrc;
+            mainImg.style.opacity = "1";
+          }, 200);
+        });
+      });
+
+      // Material Selector
+      let selectedMaterial = "Pt950 PLATINUM";
+      const materialBtns = document.querySelectorAll(".material-btn");
+      const matText = document.getElementById("selected-material-text");
+
+      materialBtns.forEach(btn => {
+        btn.addEventListener("click", () => {
+          materialBtns.forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          selectedMaterial = btn.getAttribute("data-material");
+          matText.textContent = selectedMaterial;
+        });
+      });
+
+      // Size Selector
+      let selectedSize = "US 6";
+      const sizeBtns = document.querySelectorAll(".size-btn");
+      const sizeText = document.getElementById("selected-size-text");
+
+      sizeBtns.forEach(btn => {
+        btn.addEventListener("click", () => {
+          sizeBtns.forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          selectedSize = btn.getAttribute("data-size");
+          sizeText.textContent = selectedSize;
+        });
+      });
+
+      // Add to Bag Handler
+      const addBtn = document.getElementById("add-to-bag-btn");
+      addBtn.addEventListener("click", () => {
+        window.addItemToCart({
+          title: "The Aeterna Masterpiece Ring",
+          price: "$125,000",
+          image: mainImg.src,
+          material: selectedMaterial,
+          size: selectedSize
+        });
+      });
+    });
+  </script>
+</body>
+</html>

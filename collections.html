@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>High Jewelry Collection | AETERNA Haute Joaillerie</title>
+  <meta name="description" content="Discover the AETERNA High Jewelry catalog. Masterpiece solitaire diamond rings, kinetic platinum settings, and laser-carved fine jewelry creations.">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Inter:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Global Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- External Libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+</head>
+<body>
+
+  <!-- Background Ambient Frame Canvas -->
+  <canvas id="bg-ambient-canvas"></canvas>
+
+  <!-- Scroll Progress Bar -->
+  <div id="scroll-progress"></div>
+
+  <!-- Global Navigation Header -->
+  <nav class="nav-header">
+    <a href="index.html" class="nav-brand">AETERNA</a>
+    <ul class="nav-links" id="nav-menu">
+      <li><a href="index.html" class="nav-link">HOME</a></li>
+      <li><a href="collections.html" class="nav-link active">HIGH JEWELRY</a></li>
+      <li><a href="heritage.html" class="nav-link">HERITAGE</a></li>
+      <li><a href="contact.html" class="nav-link">CONCIERGE</a></li>
+    </ul>
+    <div class="nav-right-group">
+      <button class="nav-cart-btn" id="nav-cart">CART (0)</button>
+      <button class="mobile-toggle-btn" id="mobile-toggle" aria-label="Toggle Navigation">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Page Banner -->
+  <header class="page-hero">
+    <span class="page-subtitle">Haute Joaillerie Atelier</span>
+    <h1 class="page-title">HIGH JEWELRY</h1>
+    <p class="page-desc">Every piece in the AETERNA collection is a testament to atomic clarity, sub-micron laser precision, and hand-poured Pt950 platinum.</p>
+  </header>
+
+  <!-- Filter Bar -->
+  <ul class="filter-bar">
+    <li><button class="filter-btn active" data-filter="all">ALL CREATIONS</button></li>
+    <li><button class="filter-btn" data-filter="bridal">BRIDAL & SOLITAIRE</button></li>
+    <li><button class="filter-btn" data-filter="high-jewelry">HIGH JEWELRY</button></li>
+    <li><button class="filter-btn" data-filter="everyday">KINETIC BANDS</button></li>
+  </ul>
+
+  <!-- Editorial Product Grid -->
+  <section class="products-grid">
+    <!-- Product Card 1 -->
+    <article class="product-card" data-category="high-jewelry bridal">
+      <div class="product-card-img-wrap">
+        <span class="product-badge">Masterpiece</span>
+        <img src="frames/frame_0200.jpg" alt="Aeterna Masterpiece Ring" class="product-card-img product-card-img-primary">
+        <img src="frames/frame_0100.jpg" alt="Aeterna Masterpiece Ring Detail" class="product-card-img product-card-img-secondary">
+      </div>
+      <div class="product-card-info">
+        <span class="product-card-cat">High Jewelry • Pt950</span>
+        <a href="product.html" class="product-card-title">THE AETERNA MASTERPIECE RING</a>
+        <div class="product-card-price">$125,000</div>
+        <div class="product-card-actions">
+          <a href="product.html" class="btn-outline">VIEW DETAILS</a>
+          <button class="btn-solid" onclick="addItemToCart({title: 'The Aeterna Masterpiece Ring', price: '$125,000', image: 'frames/frame_0200.jpg', material: 'Pt950 Platinum', size: 'US 6'})">ADD TO BAG</button>
+        </div>
+      </div>
+    </article>
+
+    <!-- Product Card 2 -->
+    <article class="product-card" data-category="bridal">
+      <div class="product-card-img-wrap">
+        <span class="product-badge">Bridal</span>
+        <img src="frames/frame_0100.jpg" alt="Laser Cut Solitaire Crown" class="product-card-img product-card-img-primary">
+        <img src="frames/frame_0001.jpg" alt="Laser Cut Solitaire Crown Raw" class="product-card-img product-card-img-secondary">
+      </div>
+      <div class="product-card-info">
+        <span class="product-card-cat">Bridal • 4.2 Carat D-FL</span>
+        <a href="product.html" class="product-card-title">LASER CUT SOLITAIRE CROWN</a>
+        <div class="product-card-price">$98,500</div>
+        <div class="product-card-actions">
+          <a href="product.html" class="btn-outline">VIEW DETAILS</a>
+          <button class="btn-solid" onclick="addItemToCart({title: 'Laser Cut Solitaire Crown', price: '$98,500', image: 'frames/frame_0100.jpg', material: 'Pt950 Platinum', size: 'US 6'})">ADD TO BAG</button>
+        </div>
+      </div>
+    </article>
+
+    <!-- Product Card 3 -->
+    <article class="product-card" data-category="high-jewelry">
+      <div class="product-card-img-wrap">
+        <span class="product-badge">Unique Piece</span>
+        <img src="frames/frame_0001.jpg" alt="Raw Mantle Solitaire" class="product-card-img product-card-img-primary">
+        <img src="frames/frame_0200.jpg" alt="Raw Mantle Solitaire Finished" class="product-card-img product-card-img-secondary">
+      </div>
+      <div class="product-card-info">
+        <span class="product-card-cat">High Jewelry • Type IIa</span>
+        <a href="product.html" class="product-card-title">THE MANTLE DIAMOND SOLITAIRE</a>
+        <div class="product-card-price">$180,000</div>
+        <div class="product-card-actions">
+          <a href="product.html" class="btn-outline">VIEW DETAILS</a>
+          <button class="btn-solid" onclick="addItemToCart({title: 'The Mantle Diamond Solitaire', price: '$180,000', image: 'frames/frame_0001.jpg', material: 'Pt950 Platinum', size: 'US 6'})">ADD TO BAG</button>
+        </div>
+      </div>
+    </article>
+
+    <!-- Product Card 4 -->
+    <article class="product-card" data-category="everyday">
+      <div class="product-card-img-wrap">
+        <img src="frames/frame_0200.jpg" alt="Platinum Kinetic Band" class="product-card-img product-card-img-primary">
+        <img src="frames/frame_0100.jpg" alt="Platinum Kinetic Band Detail" class="product-card-img product-card-img-secondary">
+      </div>
+      <div class="product-card-info">
+        <span class="product-card-cat">Kinetic Band • Pt950</span>
+        <a href="product.html" class="product-card-title">PLATINUM KINETIC FACET BAND</a>
+        <div class="product-card-price">$42,000</div>
+        <div class="product-card-actions">
+          <a href="product.html" class="btn-outline">VIEW DETAILS</a>
+          <button class="btn-solid" onclick="addItemToCart({title: 'Platinum Kinetic Facet Band', price: '$42,000', image: 'frames/frame_0200.jpg', material: 'Pt950 Platinum', size: 'US 6'})">ADD TO BAG</button>
+        </div>
+      </div>
+    </article>
+
+    <!-- Product Card 5 -->
+    <article class="product-card" data-category="high-jewelry">
+      <div class="product-card-img-wrap">
+        <span class="product-badge">Atelier Special</span>
+        <img src="frames/frame_0100.jpg" alt="Luminary Platinum Pendant" class="product-card-img product-card-img-primary">
+        <img src="frames/frame_0200.jpg" alt="Luminary Platinum Pendant Finish" class="product-card-img product-card-img-secondary">
+      </div>
+      <div class="product-card-info">
+        <span class="product-card-cat">High Jewelry • Diamond Pendant</span>
+        <a href="product.html" class="product-card-title">LUMINARY LASER PENDANT</a>
+        <div class="product-card-price">$110,000</div>
+        <div class="product-card-actions">
+          <a href="product.html" class="btn-outline">VIEW DETAILS</a>
+          <button class="btn-solid" onclick="addItemToCart({title: 'Luminary Laser Pendant', price: '$110,000', image: 'frames/frame_0100.jpg', material: 'Pt950 Platinum', size: 'One Size'})">ADD TO BAG</button>
+        </div>
+      </div>
+    </article>
+
+    <!-- Product Card 6 -->
+    <article class="product-card" data-category="bridal everyday">
+      <div class="product-card-img-wrap">
+        <img src="frames/frame_0001.jpg" alt="Eternal Uncut Diamond Ring" class="product-card-img product-card-img-primary">
+        <img src="frames/frame_0100.jpg" alt="Eternal Uncut Diamond Ring Facet" class="product-card-img product-card-img-secondary">
+      </div>
+      <div class="product-card-info">
+        <span class="product-card-cat">Bridal • 3.5 Carat</span>
+        <a href="product.html" class="product-card-title">ETERNAL FLUID PLATINUM CROWN</a>
+        <div class="product-card-price">$85,000</div>
+        <div class="product-card-actions">
+          <a href="product.html" class="btn-outline">VIEW DETAILS</a>
+          <button class="btn-solid" onclick="addItemToCart({title: 'Eternal Fluid Platinum Crown', price: '$85,000', image: 'frames/frame_0001.jpg', material: 'Pt950 Platinum', size: 'US 6'})">ADD TO BAG</button>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- SECTION: Newsletter Section -->
+  <section id="newsletter">
+    <img src="frames/frame_0200.jpg" alt="Aeterna Newsletter" class="newsletter-bg">
+    <div class="newsletter-container">
+      <span class="newsletter-tag">Private Registry</span>
+      <h2 class="newsletter-title">BECOME A PATRON</h2>
+      <p class="newsletter-subtitle">Receive bespoke invitations to private viewings, secret vault drops, and kinetic jewelry debuts.</p>
+      
+      <form class="newsletter-form" id="newsletter-form">
+        <input type="email" class="newsletter-input" placeholder="ENTER YOUR EMAIL ADDRESS" required>
+        <button type="submit" class="newsletter-btn">SUBSCRIBE</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer Standard -->
+  <footer id="footer">
+    <a href="mailto:contact@sofintsolutions.tech" class="footer-email">contact@sofintsolutions.tech</a>
+    <div class="footer-copy">&copy; Sofint Solutions</div>
+  </footer>
+
+  <!-- Slide-out Cart Drawer -->
+  <div id="cart-drawer">
+    <div class="cart-header">
+      <h3 class="cart-title">YOUR BAG</h3>
+      <button class="cart-close-btn" id="cart-close">&times;</button>
+    </div>
+    <div class="cart-items-list" id="cart-items-list">
+      <!-- Dynamic cart items rendered here -->
+    </div>
+    <div class="cart-footer">
+      <div class="cart-total-row">
+        <span>ESTIMATED TOTAL</span>
+        <span id="cart-total-price">$0</span>
+      </div>
+      <button class="checkout-btn" onclick="showToast('Proceeding to VIP Concierge Checkout...')">PROCEED TO CHECKOUT</button>
+    </div>
+  </div>
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+
+  <!-- Toast Feedback -->
+  <div id="toast">Your request has been received. Our concierge will contact you.</div>
+
+  <!-- Main JavaScript Application -->
+  <script src="main.js"></script>
+
+  <!-- Filter Buttons Handler -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const filterBtns = document.querySelectorAll(".filter-btn");
+      const productCards = document.querySelectorAll(".product-card");
+
+      filterBtns.forEach(btn => {
+        btn.addEventListener("click", () => {
+          filterBtns.forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+
+          const filter = btn.getAttribute("data-filter");
+
+          productCards.forEach(card => {
+            const categories = card.getAttribute("data-category");
+            if (filter === "all" || categories.includes(filter)) {
+              card.style.display = "flex";
+            } else {
+              card.style.display = "none";
+            }
+          });
+        });
+      });
+    });
+  </script>
+</body>
+</html>
