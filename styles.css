@@ -51,8 +51,9 @@ html.lenis, html.lenis body {
   z-index: 0;
   opacity: 0.18;
   filter: brightness(0.65) contrast(1.3) grayscale(0.2);
-  transform: translateZ(0);
+  transform: translate3d(0, 0, 0);
   will-change: transform;
+  backface-visibility: hidden;
 }
 
 /* Ensure Page Sections sit above background ambient canvas */
@@ -1055,8 +1056,9 @@ html.lenis, html.lenis body {
   left: 0;
   width: 100%;
   height: 100%;
-  transform: translateZ(0);
+  transform: translate3d(0, 0, 0);
   will-change: transform;
+  backface-visibility: hidden;
   pointer-events: none;
   z-index: 1;
 }

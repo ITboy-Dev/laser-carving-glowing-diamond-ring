@@ -269,6 +269,8 @@
       const currentFrame = (index) => `frames/frame_${(index + 1).toString().padStart(4, '0')}.jpg`;
       const images = [];
       const airpods = { frame: 0 };
+      let lastDrawnFrame = -1;
+      let renderRequested = false;
 
       let loadedImagesCount = 0;
       const loaderFill = document.getElementById("loader-fill");
@@ -282,7 +284,7 @@
 
       function getDpr() {
         const isMobile = window.innerWidth <= 768;
-        return isMobile ? Math.min(window.devicePixelRatio || 1, 2) : Math.max(window.devicePixelRatio || 1, 1.5);
+        return isMobile ? Math.min(window.devicePixelRatio || 1, 1.5) : Math.min(window.devicePixelRatio || 1, 2);
       }
 
       function setCanvasSize() {
@@ -291,33 +293,43 @@
         canvas.height = Math.floor(window.innerHeight * dpr);
         canvas.style.width = window.innerWidth + "px";
         canvas.style.height = window.innerHeight + "px";
-        render();
+        requestRender();
       }
 
       // Robust frame fallback: returns exact frame or nearest loaded frame
       function getBestFrame(targetFrame) {
-        if (images[targetFrame] && images[targetFrame].complete && images[targetFrame].naturalWidth > 0) {
-          return images[targetFrame];
+        const target = Math.round(targetFrame);
+        if (images[target] && images[target].complete && images[target].naturalWidth > 0) {
+          return { img: images[target], idx: target };
         }
-        // Search backwards
-        for (let i = targetFrame - 1; i >= 0; i--) {
+        for (let i = target - 1; i >= 0; i--) {
           if (images[i] && images[i].complete && images[i].naturalWidth > 0) {
-            return images[i];
+            return { img: images[i], idx: i };
           }
         }
-        // Search forwards
-        for (let i = targetFrame + 1; i < frameCount; i++) {
+        for (let i = target + 1; i < frameCount; i++) {
           if (images[i] && images[i].complete && images[i].naturalWidth > 0) {
-            return images[i];
+            return { img: images[i], idx: i };
           }
         }
         return null;
       }
 
-      function render() {
-        const img = getBestFrame(airpods.frame);
-        if (!img) return;
+      function requestRender() {
+        if (!renderRequested) {
+          renderRequested = true;
+          requestAnimationFrame(render);
+        }
+      }
 
+      function render() {
+        renderRequested = false;
+        const res = getBestFrame(airpods.frame);
+        if (!res) return;
+        if (res.idx === lastDrawnFrame) return;
+        lastDrawnFrame = res.idx;
+
+        const img = res.img;
         const dpr = getDpr();
         const canvasWidth = canvas.width / dpr;
         const canvasHeight = canvas.height / dpr;
@@ -345,15 +357,18 @@
         ctx.restore();
       }
 
-      // Memory-safe, reliable image loading for mobile & desktop
+      // Memory-safe, reliable image loading for mobile & desktop with GPU decoding
       for (let i = 0; i < frameCount; i++) {
         const img = new Image();
         
         img.onload = () => {
-          onFrameLoad();
+          if (img.decode) {
+            img.decode().then(() => onFrameLoad()).catch(() => onFrameLoad());
+          } else {
+            onFrameLoad();
+          }
         };
         img.onerror = () => {
-          // Retry image load once on error
           setTimeout(() => {
             img.src = currentFrame(i) + '?retry=1';
           }, 300);
@@ -371,25 +386,24 @@
         if (loaderFill) loaderFill.style.width = percent + "%";
         if (loaderStatus) loaderStatus.textContent = `Preloading 200 Ultra-HD Frames (${percent}%)`;
 
-        // Hide preloader when enough initial frames are loaded or all finished
-        if (!isPreloaderHidden && (loadedImagesCount >= 30 || loadedImagesCount === frameCount)) {
+        if (!isPreloaderHidden && (loadedImagesCount >= 25 || loadedImagesCount === frameCount)) {
           isPreloaderHidden = true;
           setTimeout(() => {
             if (preloader) preloader.classList.add("loaded");
             setCanvasSize();
             initAnimations();
-          }, 200);
+          }, 150);
         }
       }
 
       window.addEventListener("resize", () => {
         setCanvasSize();
         if (typeof ScrollTrigger !== "undefined") ScrollTrigger.refresh();
-      });
+      }, { passive: true });
 
       function initAnimations() {
         const isMobile = window.innerWidth <= 768;
-        const scrollDistance = isMobile ? 2500 : 4000;
+        const scrollDistance = isMobile ? 2200 : 3600;
 
         const heroTl = gsap.timeline({
           scrollTrigger: {
@@ -397,18 +411,14 @@
             start: "top top",
             end: `+=${scrollDistance}px`,
             pin: true,
-            scrub: isMobile ? 0.1 : 0.5,
-            onUpdate: () => {
-              render();
-            }
+            scrub: isMobile ? 0.05 : 0.1,
+            onUpdate: requestRender
           }
         });
 
         heroTl.to(airpods, {
           frame: frameCount - 1,
-          snap: "frame",
-          ease: "none",
-          onUpdate: render
+          ease: "none"
         }, 0);
 
         heroTl.fromTo("#text-1", { opacity: 0, scale: 0.95 }, { opacity: 1, scale: 1, duration: 0.04 }, 0.05);
@@ -450,7 +460,7 @@
         }
 
         gsap.to("#parallax-bg", {
-          yPercent: 20,
+          yPercent: 15,
           ease: "none",
           scrollTrigger: {
             trigger: "#statement",

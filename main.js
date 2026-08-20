@@ -1,39 +1,45 @@
 document.addEventListener("DOMContentLoaded", () => {
-  // 1. Initialize Lenis Smooth Scrolling
+  // 1. Initialize Lenis Smooth Scrolling with smooth touch & hardware sync
   let lenis = null;
   if (typeof Lenis !== "undefined") {
+    const isMobile = window.innerWidth <= 768;
     lenis = new Lenis({
-      duration: 1.2,
+      duration: isMobile ? 0.9 : 1.0,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
-      smoothTouch: false
+      wheelMultiplier: 1.0,
+      touchMultiplier: 1.2
     });
+
+    function updateLenis(time) {
+      lenis.raf(time);
+      requestAnimationFrame(updateLenis);
+    }
+    requestAnimationFrame(updateLenis);
 
     if (typeof ScrollTrigger !== "undefined") {
       lenis.on('scroll', ScrollTrigger.update);
-      gsap.ticker.add((time) => {
-        lenis.raf(time * 1000);
-      });
-      gsap.ticker.lagSmoothing(0);
-    } else {
-      function raf(time) {
-        lenis.raf(time);
-        requestAnimationFrame(raf);
-      }
-      requestAnimationFrame(raf);
+      gsap.ticker.lagSmoothing(500, 33);
     }
   }
 
   // 2. Navigation Bar Scroll State & Mobile Hamburger Toggle
   const navHeader = document.querySelector(".nav-header");
   if (navHeader) {
+    let navTicking = false;
     window.addEventListener("scroll", () => {
-      if (window.scrollY > 30) {
-        navHeader.classList.add("scrolled");
-      } else {
-        navHeader.classList.remove("scrolled");
+      if (!navTicking) {
+        requestAnimationFrame(() => {
+          if (window.scrollY > 30) {
+            navHeader.classList.add("scrolled");
+          } else {
+            navHeader.classList.remove("scrolled");
+          }
+          navTicking = false;
+        });
+        navTicking = true;
       }
-    });
+    }, { passive: true });
   }
 
   const mobileToggle = document.getElementById("mobile-toggle");
@@ -54,13 +60,15 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // 3. Global Ambient Canvas Frame Scrubbing for Secondary Pages
+  // 3. Global Ambient Canvas Frame Scrubbing for Secondary Pages (rAF Optimized)
   const ambientCanvas = document.getElementById("bg-ambient-canvas");
   if (ambientCanvas && typeof gsap !== "undefined" && typeof ScrollTrigger !== "undefined") {
     const ctx = ambientCanvas.getContext("2d", { alpha: false });
     const bgFrameCount = 100;
     const bgImages = [];
     const bgState = { frame: 0 };
+    let lastDrawnBgFrame = -1;
+    let bgRenderRequested = false;
 
     const getBgFramePath = (index) => {
       const frameNum = Math.min(200, index * 2 + 1);
@@ -69,7 +77,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function getDpr() {
       const isMobile = window.innerWidth <= 768;
-      return isMobile ? Math.min(window.devicePixelRatio || 1, 2) : Math.max(window.devicePixelRatio || 1, 1.5);
+      return isMobile ? Math.min(window.devicePixelRatio || 1, 1.5) : Math.min(window.devicePixelRatio || 1, 2);
     }
 
     function setAmbientCanvasSize() {
@@ -78,30 +86,42 @@ document.addEventListener("DOMContentLoaded", () => {
       ambientCanvas.height = Math.floor(window.innerHeight * dpr);
       ambientCanvas.style.width = window.innerWidth + "px";
       ambientCanvas.style.height = window.innerHeight + "px";
-      renderAmbientFrame();
+      requestAmbientRender();
     }
 
     function getBestBgFrame(targetFrame) {
-      if (bgImages[targetFrame] && bgImages[targetFrame].complete && bgImages[targetFrame].naturalWidth > 0) {
-        return bgImages[targetFrame];
+      const target = Math.round(targetFrame);
+      if (bgImages[target] && bgImages[target].complete && bgImages[target].naturalWidth > 0) {
+        return { img: bgImages[target], idx: target };
       }
-      for (let i = targetFrame - 1; i >= 0; i--) {
+      for (let i = target - 1; i >= 0; i--) {
         if (bgImages[i] && bgImages[i].complete && bgImages[i].naturalWidth > 0) {
-          return bgImages[i];
+          return { img: bgImages[i], idx: i };
         }
       }
-      for (let i = targetFrame + 1; i < bgFrameCount; i++) {
+      for (let i = target + 1; i < bgFrameCount; i++) {
         if (bgImages[i] && bgImages[i].complete && bgImages[i].naturalWidth > 0) {
-          return bgImages[i];
+          return { img: bgImages[i], idx: i };
         }
       }
       return null;
     }
 
-    function renderAmbientFrame() {
-      const img = getBestBgFrame(bgState.frame);
-      if (!img) return;
+    function requestAmbientRender() {
+      if (!bgRenderRequested) {
+        bgRenderRequested = true;
+        requestAnimationFrame(renderAmbientFrame);
+      }
+    }
 
+    function renderAmbientFrame() {
+      bgRenderRequested = false;
+      const res = getBestBgFrame(bgState.frame);
+      if (!res) return;
+      if (res.idx === lastDrawnBgFrame) return;
+      lastDrawnBgFrame = res.idx;
+
+      const img = res.img;
       const dpr = getDpr();
       const canvasW = ambientCanvas.width / dpr;
       const canvasH = ambientCanvas.height / dpr;
@@ -131,38 +151,46 @@ document.addEventListener("DOMContentLoaded", () => {
 
     for (let i = 0; i < bgFrameCount; i++) {
       const img = new Image();
-      img.onload = renderAmbientFrame;
-      img.onerror = renderAmbientFrame;
+      img.onload = () => {
+        if (img.decode) img.decode().catch(() => {});
+        requestAmbientRender();
+      };
       img.src = getBgFramePath(i);
       bgImages.push(img);
     }
 
     setAmbientCanvasSize();
-    window.addEventListener("resize", setAmbientCanvasSize);
+    window.addEventListener("resize", setAmbientCanvasSize, { passive: true });
 
     gsap.to(bgState, {
       frame: bgFrameCount - 1,
-      snap: "frame",
       ease: "none",
       scrollTrigger: {
         trigger: "body",
         start: "top top",
         end: "bottom bottom",
-        scrub: 0.2,
-        onUpdate: renderAmbientFrame
+        scrub: 0.1,
+        onUpdate: requestAmbientRender
       }
     });
   }
 
-  // 4. Global Scroll Progress Bar Setup
+  // 4. Global Scroll Progress Bar Setup (rAF Throttled)
   const progressBar = document.getElementById("scroll-progress");
   if (progressBar) {
+    let progressTicking = false;
     window.addEventListener("scroll", () => {
-      const scrollTop = window.scrollY || document.documentElement.scrollTop;
-      const scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const progress = scrollHeight > 0 ? (scrollTop / scrollHeight) * 100 : 0;
-      progressBar.style.height = `${progress}vh`;
-    });
+      if (!progressTicking) {
+        requestAnimationFrame(() => {
+          const scrollTop = window.scrollY || document.documentElement.scrollTop;
+          const scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
+          const progress = scrollHeight > 0 ? (scrollTop / scrollHeight) * 100 : 0;
+          progressBar.style.height = `${progress}vh`;
+          progressTicking = false;
+        });
+        progressTicking = true;
+      }
+    }, { passive: true });
   }
 
   // 5. Highlight Active Navigation Link
